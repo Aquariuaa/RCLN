@@ -46,9 +46,9 @@ def build_masks(seqs, nei_seqs, event_n, tau_max=300):
 
 # 2. Inverse Probability Weighting Loss Function
 def ipw_likelihood(A, mu, A_mask, mu_mask, A_int, mu_int, prior_mask, pi):
-    A_eff = (F.softplus(A) / pi) * prior_mask
+    A_eff = (F.softplus(A)) * prior_mask
     mu_eff = F.softplus(mu)
-    term1 = torch.sum(torch.log(
+    term1 = (1.0 / pi) * torch.sum(torch.log(
         torch.sum(A_eff.unsqueeze(0) * A_mask, dim=(1,2)) +
         torch.sum(mu_eff.unsqueeze(0) * mu_mask, dim=1) + 1e-9))
     term2 = torch.sum(mu_eff * mu_int)
