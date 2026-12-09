@@ -1,6 +1,3 @@
-> **Important Notice**: This repository contains **only the core implementation** for the review process.  
-> All data and the full code will be made publicly available after the review period.
-
 ## Method Overview
 
 This work addresses three major challenges in causal discovery from alarm event sequences in WSNs:
